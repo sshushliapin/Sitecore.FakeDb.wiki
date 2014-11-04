@@ -1,3 +1,5 @@
+FakeDb allows to get and set a blob stream.
+
 ```csharp
 [Fact]
 public void HowToSetAndGetBlobStream()
@@ -27,3 +29,7 @@ public void HowToSetAndGetBlobStream()
   }
 }
 ```
+
+> **Important:**
+
+> Property `HasBlobStream` is not supported and always returns `False`.
