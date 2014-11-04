@@ -1,4 +1,7 @@
 - [[Home]]
 - [[Installation]]
-- [Content]
+- [[Content]]
+- [[Security]]
+- [[Pipelines]]
+- [[Configuration]]
 - [[Blobs]]
