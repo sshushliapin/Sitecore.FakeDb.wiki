@@ -1,3 +1,4 @@
-[[Home|Home]]
-[[Installation]]
-[[Blobs]]
+- [[Home]]
+- [[Installation]]
+- [Content]
+- [[Blobs]]
