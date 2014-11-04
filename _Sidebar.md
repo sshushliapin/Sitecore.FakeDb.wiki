@@ -2,7 +2,7 @@
 - [[Installation]]
 - [[Content]]
   - [[Creating a Simple Item]]
-  - [[Creating an Item under System][content/creating-an-item-under-system]]
+  - [[Creating an Item under System]]
   - [[Creating a Hierarchy of Items]]
   - [[Creating a Multilingual Item]]
   - [[Creating an Item Based on a Template]]
