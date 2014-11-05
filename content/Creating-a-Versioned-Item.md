@@ -14,10 +14,12 @@ public void HowToCreateVersionedItem()
         }
     })
   {
-    Sitecore.Data.Items.Item home1 = db.GetItem("/sitecore/content/home", "en", 1);
+    Sitecore.Data.Items.Item home1 =
+      db.GetItem("/sitecore/content/home", "en", 1);
     Xunit.Assert.Equal("Hello!", home1["Title"]);
 
-    Sitecore.Data.Items.Item home2 = db.GetItem("/sitecore/content/home", "en", 2);
+    Sitecore.Data.Items.Item home2 =
+      db.GetItem("/sitecore/content/home", "en", 2);
     Xunit.Assert.Equal("Welcome!", home2["Title"]);
   }
 }
