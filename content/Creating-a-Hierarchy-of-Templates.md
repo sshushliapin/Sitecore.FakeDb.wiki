@@ -17,7 +17,8 @@ public void HowToCreateTemplateHierarchy()
   })
   {
     var template =
-      Sitecore.Data.Managers.TemplateManager.GetTemplate(templateId, db.Database);
+      Sitecore.Data.Managers.TemplateManager.GetTemplate(
+        templateId, db.Database);
 
     Xunit.Assert.Contains(baseTemplateIdOne, template.BaseIDs);
     Xunit.Assert.Contains(baseTemplateIdTwo, template.BaseIDs);
