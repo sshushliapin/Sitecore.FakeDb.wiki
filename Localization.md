@@ -11,14 +11,18 @@ The translated version gets the language name added to the initial phrase.
 public void HowToUnitTestLocalization()
 {
   // init languages
-  Sitecore.Globalization.Language en = Sitecore.Globalization.Language.Parse("en");
-  Sitecore.Globalization.Language da = Sitecore.Globalization.Language.Parse("da");
+  Sitecore.Globalization.Language en =
+    Sitecore.Globalization.Language.Parse("en");
+  Sitecore.Globalization.Language da =
+    Sitecore.Globalization.Language.Parse("da");
 
   const string Phrase = "Welcome!";
 
   // translate
-  string enTranslation = Sitecore.Globalization.Translate.TextByLanguage(Phrase, en);
-  string daTranslation = Sitecore.Globalization.Translate.TextByLanguage(Phrase, da);
+  string enTranslation =
+    Sitecore.Globalization.Translate.TextByLanguage(Phrase, en);
+  string daTranslation =
+    Sitecore.Globalization.Translate.TextByLanguage(Phrase, da);
 
   Xunit.Assert.Equal("en:Welcome!", enTranslation);
   Xunit.Assert.Equal("da:Welcome!", daTranslation);
