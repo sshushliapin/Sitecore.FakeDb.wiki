@@ -1,4 +1,4 @@
-The following example demonstrates how to configure field values for different languages:
+You can create a version of an item in a language:
 
 ``` csharp
 [Fact]
@@ -8,14 +8,20 @@ public void HowToCreateMultilingualItem()
     {
       new Sitecore.FakeDb.DbItem("home")
         {
-          new Sitecore.FakeDb.DbField("Title") { { "en", "Hello!" }, { "da", "Hej!" } }
+          new Sitecore.FakeDb.DbField("Title")
+            {
+              { "en", "Hello!" },
+              { "da", "Hej!" }
+            }
         }
     })
   {
-    Sitecore.Data.Items.Item homeEn = db.GetItem("/sitecore/content/home", "en");
+    Sitecore.Data.Items.Item homeEn =
+      db.GetItem("/sitecore/content/home", "en");
     Xunit.Assert.Equal("Hello!", homeEn["Title"]);
 
-    Sitecore.Data.Items.Item homeDa = db.GetItem("/sitecore/content/home", "da");
+    Sitecore.Data.Items.Item homeDa =
+      db.GetItem("/sitecore/content/home", "da");
     Xunit.Assert.Equal("Hej!", homeDa["Title"]);
   }
 }
