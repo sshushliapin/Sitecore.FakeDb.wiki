@@ -13,7 +13,8 @@ public void HowToCreateHierarchyOfItems()
         }
     })
   {
-    Sitecore.Data.Items.Item articles = db.GetItem("/sitecore/content/Articles");
+    Sitecore.Data.Items.Item articles =
+      db.GetItem("/sitecore/content/Articles");
 
     Xunit.Assert.NotNull(articles.Children["Getting Started"]);
     Xunit.Assert.NotNull(articles.Children["Troubleshooting"]);
