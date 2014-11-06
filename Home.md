@@ -1,6 +1,8 @@
-Sitecore FakeDb is an isolation framework for Sitecore. It enables unit testing for areas that are not unit testable from the first look (e.d. static classes) or require significant efforts to create and maintain, such as content tree.
+### What is it?
 
-Term *unit test* is often misunderstood In Sitecore world. Sitecore FakeDb sets goal to allow writing unit tests which could correspond to the definition given by [Roy Osherove](http://artofunittesting.com/definition-of-a-unit-test/):
+Sitecore FakeDb is an isolation framework for Sitecore. It enables unit testing for areas that are not unit testable from the first look (e.g. static classes) or require significant efforts to create and maintain (e.g. a content tree).
+
+The term *unit test* is often misunderstood in Sitecore world. There are numerous articles that describe how to configure "unit tests" but those tests require database connection or even Web runner which makes them integration tests. There is nothing bad in this kind of tests, they are just for another purpose. Sitecore FakeDb sets goal to allow writing tests which could correspond to the definition given by [Roy Osherove](http://artofunittesting.com/definition-of-a-unit-test/) in "The Art Of Unit Testing":
 
 > A good unit test is:
 
@@ -14,3 +16,9 @@ Term *unit test* is often misunderstood In Sitecore world. Sitecore FakeDb sets 
 > - Readable
 > - Maintainable
 > - Trustworthy (when you see its result, you don’t need to debug the code just to be sure)
+
+### Simple installation
+Install a [NuGet](https://www.nuget.org/packages/Sitecore.FakeDb/) package, add license and assembly references and you're ready to write tests.
+
+### Fast
+Run hundreds of unit tests in seconds using [NCrunch](http://www.ncrunch.net/).
