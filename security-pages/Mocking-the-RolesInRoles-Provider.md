@@ -6,7 +6,8 @@ public void HowToMockRolesInRolesProvider()
   var role = Sitecore.Security.Accounts.Role.FromName(@"sitecore/Editors");
   var user = Sitecore.Security.Accounts.User.FromName(@"sitecore/John", false);
 
-  var provider = Substitute.For<Sitecore.Security.Accounts.RolesInRolesProvider>();
+  var provider =
+    Substitute.For<Sitecore.Security.Accounts.RolesInRolesProvider>();
   provider.IsUserInRole(user, role, true).Returns(true);
 
   // switch the roles-in-roles provider so the mocked version is used
