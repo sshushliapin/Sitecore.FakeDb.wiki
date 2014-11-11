@@ -1,9 +1,10 @@
+You can use the `Sitecore.FakeDb.Sites.FakeSiteContext` class to easily create an instance of the `Sitecore.Sites.SiteContext` and pass it to the `Sitecore.Sites.SiteContextSwitcher`:
+
 ```csharp
 [Fact]
 public void HowToSwitchContextSite()
 {
-  // Create a fake Site Context and configure the required parameters.
-  // Please note that there is no registration in the App.config file required.
+  // create a fake site context
   var fakeSite = new Sitecore.FakeDb.Sites.FakeSiteContext(
     new Sitecore.Collections.StringDictionary
       {
