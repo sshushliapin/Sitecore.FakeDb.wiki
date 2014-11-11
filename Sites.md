@@ -1,4 +1,4 @@
-You can use the `Sitecore.FakeDb.Sites.FakeSiteContext` class to easily create an instance of the `Sitecore.Sites.SiteContext` and pass it to the `Sitecore.Sites.SiteContextSwitcher`:
+You can use the `Sitecore.FakeDb.Sites.FakeSiteContext` class to easily create an instance of the `Sitecore.Sites.SiteContext` and pass it to the `Sitecore.Sites.SiteContextSwitcher`. Please note that you do not need to register the fake site context in the configuration file.
 
 ```csharp
 [Fact]
