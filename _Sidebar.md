@@ -9,6 +9,7 @@
   - [[Item under System|Creating-an-Item-under-System]]
   - [[Hierarchy of Templates|Creating-a-Hierarchy-of-Templates]]
   - [[Standard Values|Creating-a-Template-with-Standard-Values]]
+- [[Content-Search]]
 - [[Blobs]]
 - [[Links]]
 - [[Localization]]
