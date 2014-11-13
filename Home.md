@@ -19,3 +19,6 @@ The term *unit test* is often misunderstood in Sitecore world. There are numerou
 > - Trustworthy (when you see its result, you don’t need to debug the code just to be sure)
 
 FakeDb substitutes Sitecore providers with fake "in-memory" providers to avoid calls to database or configuration. The providers do not replicate real Sitecore behavior, but are used mainly as stubs with minimal logic. They can be replaced with mocks in unit tests using the provider switchers.
+
+### Getting started
+Proceed to the [[Installation]] page.
