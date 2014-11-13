@@ -10,14 +10,15 @@ public void HowToUnitTestPipelineCallWithMockedProcessor()
 
   using (Sitecore.FakeDb.Db db = new Sitecore.FakeDb.Db())
   {
-    // create pipeline processor mock and register it in the Pipeline Watcher
-    var processor = Substitute.For<Sitecore.FakeDb.Pipelines.IPipelineProcessor>();
+    // register a processor mock in the Pipeline Watcher
+    var processor =
+      Substitute.For<Sitecore.FakeDb.Pipelines.IPipelineProcessor>();
     db.PipelineWatcher.Register("mypipeline", processor);
 
     // call the pipeline
     Sitecore.Pipelines.CorePipeline.Run("mypipeline", args);
 
-    // and check the mocked processor received the Process method call with proper arguments
+    // check the mocked processor is called
     processor.Received().Process(args);
   }
 }
@@ -31,18 +32,21 @@ public void HowToUnitTestAdvancedPipelineCallWithMockedProcessor()
 
   using (Sitecore.FakeDb.Db db = new Sitecore.FakeDb.Db())
   {
-    // create pipeline processor mock and register it in the Pipeline Watcher
-    var processor = Substitute.For<Sitecore.FakeDb.Pipelines.IPipelineProcessor>();
+    // register a processor mock in the Pipeline Watcher
+    var processor =
+      Substitute.For<Sitecore.FakeDb.Pipelines.IPipelineProcessor>();
+
     processor
       .When(p => p.Process(args))
-      .Do(ci => ci.Arg<Sitecore.Pipelines.PipelineArgs>().CustomData["Result"] = "Ok");
+      .Do(ci => ci.Arg<Sitecore.Pipelines.PipelineArgs>()
+                  .CustomData["Result"] = "Ok");
 
     db.PipelineWatcher.Register("mypipeline", processor);
 
     // call the pipeline
     Sitecore.Pipelines.CorePipeline.Run("mypipeline", args);
 
-    // and check the result
+    // check the result is set
     Assert.Equal("Ok", args.CustomData["Result"]);
   }
 }
