@@ -17,16 +17,19 @@ To install the framework:
   ```
 4. Configure license.
 
-## Configuring license
+### Configuring license
 There are several ways to configure the license:
 
-- **Copy the `license.xml` file to the root of your tests project**. That is the default license file location, so no any additional changes in the `App.config` required.  
+- **Copy the `license.xml` file to the root of your tests project**  
+  That is the default license file location, so no any additional changes in the `App.config` required.  
 
-- **Modify the 'LicensePath' setting in the `App.config` file**. It allows to control the license file location, but requires merging the `App.config` when updating the FakeDb NuGet package.  
+- **Modify the 'LicensePath' setting in the `App.config` file**  
+  It allows to control the license file location, but requires merging the `App.config` when updating the FakeDb NuGet package.  
 
-- **Add the `license.xml` as an existing file to the root of your tests project**. It allows to avoid modifying the `LicenseFile` setting in the `App.config` and allows to run tests in [NCrunch](http://www.ncrunch.net/) without configuring the `Additional files to include` setting.
+- **Add the `license.xml` as an existing file to the root of your tests project**
+  It allows to avoid modifying the `LicenseFile` setting in the `App.config` and allows to run tests in [NCrunch](http://www.ncrunch.net/) without configuring the `Additional files to include` setting.
 
-## Updating
+### Updating
 To upgrade the framework run the following command in the NuGet Package Manager Console:
 
 ```
