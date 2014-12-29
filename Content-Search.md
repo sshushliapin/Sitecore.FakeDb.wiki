@@ -4,37 +4,43 @@ You can mock a `Sitecore.ContentSearch.ISearchIndex` so that it returns a `Sitec
 [Fact]
 public void HowToMockContentSearchLogic()
 {
-  var index = Substitute.For<Sitecore.ContentSearch.ISearchIndex>();
-
-  // don't forget to clean up.
-  Sitecore.ContentSearch
-    .ContentSearchManager.SearchConfiguration.Indexes["my_index"] = index;
-
-  using (Sitecore.FakeDb.Db db = new Sitecore.FakeDb.Db
-    {
-      new Sitecore.FakeDb.DbItem("home")
-    })
+  try
   {
-    // configure a search result item behavior.
-    var searchResultItem =
-      Substitute.For<Sitecore.ContentSearch.SearchTypes.SearchResultItem>();
+    var index = Substitute.For<Sitecore.ContentSearch.ISearchIndex>();
+    Sitecore.ContentSearch.ContentSearchManager.SearchConfiguration.Indexes
+      .Add("my_index", index);
 
-    var expectedItem = db.GetItem("/sitecore/content/home");
-    searchResultItem.GetItem().Returns(expectedItem);
+    using (Sitecore.FakeDb.Db db = new Sitecore.FakeDb.Db
+      {
+        new Sitecore.FakeDb.DbItem("home")
+      })
+    {
+      var searchResultItem =
+        Substitute.For<Sitecore.ContentSearch.SearchTypes.SearchResultItem>();
 
-    // configure a search ndex behavior.
-    index.CreateSearchContext()
-      .GetQueryable<Sitecore.ContentSearch.SearchTypes.SearchResultItem>()
-      .Returns((new[] { searchResultItem }).AsQueryable());
+      searchResultItem
+        .GetItem()
+        .Returns(db.GetItem("/sitecore/content/home"));
 
-    // get the item from the search index and check the expectations.
-    Sitecore.Data.Items.Item actualItem =
-      index.CreateSearchContext()
+      index
+        .CreateSearchContext()
+        .GetQueryable<Sitecore.ContentSearch.SearchTypes.SearchResultItem>()
+        .Returns((new[] { searchResultItem }).AsQueryable());
+
+      Sitecore.Data.Items.Item result =
+        index
+        .CreateSearchContext()
         .GetQueryable<Sitecore.ContentSearch.SearchTypes.SearchResultItem>()
         .Single()
         .GetItem();
 
-    Xunit.Assert.Equal(expectedItem, actualItem);
+      Xunit.Assert.Equal("/sitecore/content/home", result.Paths.FullPath);
+    }
+  }
+  finally
+  {
+    Sitecore.ContentSearch.ContentSearchManager.SearchConfiguration.Indexes
+      .Remove("my_index");
   }
 }
 ```
