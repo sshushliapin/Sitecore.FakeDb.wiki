@@ -11,6 +11,7 @@
   - [[Standard Values|Creating-a-Template-with-Standard-Values]]
 - [[Content-Search]]
 - [[Blobs]]
+- [[IDTable|mocking-the-idtable]]
 - [[Links]]
 - [[Localization]]
 - [[Media]]
