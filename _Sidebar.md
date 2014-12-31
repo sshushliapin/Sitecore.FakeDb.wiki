@@ -8,6 +8,7 @@
   - [[Versioned Item|Creating-a-Versioned-Item]]
   - [[Item under System|Creating-an-Item-under-System]]
   - [[Hierarchy of Templates|Creating-a-Hierarchy-of-Templates]]
+  - [[Branches]]
   - [[Standard Values|Creating-a-Template-with-Standard-Values]]
 - [[Content-Search]]
 - [[Blobs]]
