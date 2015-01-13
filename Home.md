@@ -1,6 +1,23 @@
 Sitecore FakeDb is the unit testing framework for Sitecore that enables creation and manipulation of 
 Sitecore content in memory. It enables unit testing for areas that are not unit testable from the first look (e.g. static classes) or require significant efforts to create and maintain (e.g. a content tree). It is designed to minimize efforts for the test content initialization keeping focus on the minimal test data rather than comprehensive content tree representation.
 
+Here is a typical FakeDb unit test:
+
+```csharp
+[Fact]
+public void HowToCreateSimpleItem()
+{
+  using (var db = new Db
+    {
+      new DbItem("Home") { { "Title", "Welcome!" } }
+    })
+  {
+    Sitecore.Data.Items.Item home = db.GetItem("/sitecore/content/home");
+    Xunit.Assert.Equal("Welcome!", home["Title"]);
+  }
+}
+```
+
 Sitecore FakeDb perfectly interacts with [NCrunch](http://www.ncrunch.net/) running hundreds of lightweight unit tests in seconds. It does not set a goal to run the entire Sitecore instance in-memory or to be used for integration testing.
 
 The term *unit test* is often misunderstood in Sitecore world. There are numerous articles that describe how to configure "unit tests" but those tests require database connection or even Web runner which makes them integration tests. There is nothing bad in this kind of tests, they are just for another purpose. Sitecore FakeDb is aimed for writing tests which could correspond to the definition given by [Roy Osherove](http://artofunittesting.com/definition-of-a-unit-test/) in "The Art Of Unit Testing":
