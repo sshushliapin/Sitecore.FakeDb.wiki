@@ -10,6 +10,7 @@
   - [[Hierarchy of Templates|Creating-a-Hierarchy-of-Templates]]
   - [[Branches]]
   - [[Standard Values|Creating-a-Template-with-Standard-Values]]
+  - [[Link Fields|link-fields]]
 - [[Content-Search]]
 - [[Blobs]]
 - [[IDTable|mocking-the-idtable]]
