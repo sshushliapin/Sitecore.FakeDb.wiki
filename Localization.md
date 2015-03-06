@@ -8,65 +8,46 @@
 > **to be released in 0.25.0...**  
 > Auto-translate is disabled by default
 
-FakeDb supports a simple localization mechanism. You can call the `Translate.Text()` or
-`Translate.TextByLanguage()` methods to get a fake *localized* version of the original text.
+FakeDb supports a simple localization mechanism. You can call the static `Sitecore.Globalization.Translate.Text()` method and receive a fake *localized* version of the original text.
 
-There are a couple of options how the *localized* texts may look like:
+There are a couple of options how the text may look like:
 
-- `Translate.Text("Hi!) > "Hi!*"` if `FakeDb.AutoTranslate` is `true`
-- `Translate.Text("Hi!) > "en:Hi!"` if `FakeDb.AutoTranslatePrefix` is `{lang}:`
-- `Translate.Text("Hi!) > "Hi!_en"` if `FakeDb.AutoTranslateSuffix` is `_{lang}`
+- `Translate.Text("Hi!")` returns `"Hi!*"` if setting `FakeDb.AutoTranslate` is `true`
+- `Translate.Text("Hi!")` returns `"en:Hi!"` if setting `FakeDb.AutoTranslatePrefix` is `{lang}:`
+- `Translate.Text("Hi!")` returns `"Hi!_en"` if setting `FakeDb.AutoTranslateSuffix` is `_{lang}`
 
 There are a couple of ways to enable the auto translation:
 
 - Set the `FakeDb.AutoTranslate*` settings statically in the `App.config` file
-- Set the settings dynamically in tests when needed
+- Set the settings dynamically in tests using the `db.Configuration` context
 
 #### Samples
-
+##### Translate text by the context language
 ``` csharp
-[Fact]
-public void HowToCheckTranslateTextIsCalled()
+using (Sitecore.FakeDb.Db db = new Sitecore.FakeDb.Db())
 {
-  const string Phrase = "Welcome!";
+  db.Configuration.Settings.AutoTranslate = true;
+  string translatedPhrase
+    = Sitecore.Globalization.Translate.Text("Welcome!");
 
-  // Enable the 'FakeDb.AutoTranslate' setting.
-  // It can be done either statically in the 'App.config' file or 
-  // dynamically in a particular test.
-  using (Sitecore.FakeDb.Db db = new Sitecore.FakeDb.Db())
-  {
-    db.Configuration.Settings.AutoTranslate = true;
-
-    // translate
-    string translatedPhrase = Sitecore.Globalization.Translate.Text(Phrase);
-
-    // note the '*' symbol at the end of the translated phrase
-    Xunit.Assert.Equal("Welcome!*", translatedPhrase);
-  }
+  // note the '*' symbol at the end of the translated phrase
+  Xunit.Assert.Equal("Welcome!*", translatedPhrase);
 }
 ```
 
+##### Translate text by the given language
 ```csharp
-[Fact]
-public void HowToUnitTestLocalization()
+using (Sitecore.FakeDb.Db db = new Sitecore.FakeDb.Db())
 {
-  // init languages
-  Sitecore.Globalization.Language en = Sitecore.Globalization.Language.Parse("en");
-  Sitecore.Globalization.Language da = Sitecore.Globalization.Language.Parse("da");
+  db.Configuration.Settings.AutoTranslate = true;
+  db.Configuration.Settings.AutoTranslatePrefix = "{lang}:";
 
-  const string Phrase = "Welcome!";
+  Sitecore.Globalization.Language da =
+    Sitecore.Globalization.Language.Parse("da");
 
-  using (Sitecore.FakeDb.Db db = new Sitecore.FakeDb.Db())
-  {
-    db.Configuration.Settings.AutoTranslate = true;
-    db.Configuration.Settings.AutoTranslatePrefix = "{lang}:";
+  string translatedPhrase
+    = Sitecore.Globalization.Translate.TextByLanguage("Welcome!", da);
 
-    // translate
-    string enTranslation = Sitecore.Globalization.Translate.TextByLanguage(Phrase, en);
-    string daTranslation = Sitecore.Globalization.Translate.TextByLanguage(Phrase, da);
-
-    Xunit.Assert.Equal("en:Welcome!", enTranslation);
-    Xunit.Assert.Equal("da:Welcome!", daTranslation);
-  }
+  Xunit.Assert.Equal("da:Welcome!", translatedPhrase);
 }
 ```
