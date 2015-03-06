@@ -41,11 +41,11 @@ using (Sitecore.FakeDb.Db db = new Sitecore.FakeDb.Db())
   db.Configuration.Settings.AutoTranslate = true;
   db.Configuration.Settings.AutoTranslatePrefix = "{lang}:";
 
-  Sitecore.Globalization.Language da =
-    Sitecore.Globalization.Language.Parse("da");
+  var lang = Sitecore.Globalization.Language.Parse("da");
 
+  // translate by the given language
   string translatedPhrase
-    = Sitecore.Globalization.Translate.TextByLanguage("Welcome!", da);
+    = Sitecore.Globalization.Translate.TextByLanguage("Welcome!", lang);
 
   Xunit.Assert.Equal("da:Welcome!", translatedPhrase);
 }
