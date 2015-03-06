@@ -13,9 +13,9 @@ FakeDb supports a simple localization mechanism. You can call the `Translate.Tex
 
 There are a couple of options how the *localized* texts may look like:
 
-- `Translate.Text("Hello!) -> "Hello!*"` if the `FakeDb.AutoTranslate` setting is set to `true`
-- `Translate.Text("Hello!) -> "en:Hello!"` if the `FakeDb.AutoTranslatePrefix` setting is set to `{lang}:`
-- `Translate.Text("Hello!) -> "Hello!_en"` if the `FakeDb.AutoTranslateSuffix` setting is set to `_{lang}`
+- `Translate.Text("Hello!) -> "Hello!*"` if the `FakeDb.AutoTranslate` setting is `true`
+- `Translate.Text("Hello!) -> "en:Hello!"` if the `FakeDb.AutoTranslatePrefix` setting is `{lang}:`
+- `Translate.Text("Hello!) -> "Hello!_en"` if the `FakeDb.AutoTranslateSuffix` setting is `_{lang}`
 
 There are a couple of ways to enable the auto translation:
 
