@@ -12,9 +12,9 @@ FakeDb supports a simple localization mechanism. You can call the static `Siteco
 
 There are a couple of options how the text may look like:
 
-- `Translate.Text("Hi!")` returns `"Hi!*"` if setting `FakeDb.AutoTranslate` is `true`
-- `Translate.Text("Hi!")` returns `"en:Hi!"` if setting `FakeDb.AutoTranslatePrefix` is `{lang}:`
-- `Translate.Text("Hi!")` returns `"Hi!_en"` if setting `FakeDb.AutoTranslateSuffix` is `_{lang}`
+- `Translate.Text("Hi!")` returns `"Hi!*"` if `FakeDb.AutoTranslate` is `true`
+- `Translate.Text("Hi!")` returns `"en:Hi!"` if `FakeDb.AutoTranslatePrefix` is `{lang}:`
+- `Translate.Text("Hi!")` returns `"Hi!_en"` if `FakeDb.AutoTranslateSuffix` is `_{lang}`
 
 There are a couple of ways to enable the auto translation:
 
