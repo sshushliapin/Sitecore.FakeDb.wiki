@@ -13,16 +13,16 @@ FakeDb supports a simple localization mechanism. You can call the `Translate.Tex
 
 There are a couple of options how the *localized* texts may look like:
 
-- `Translate.Text("Hello!) -> "Hello!*"` if the `FakeDb.AutoTranslate` setting is `true`
-- `Translate.Text("Hello!) -> "en:Hello!"` if the `FakeDb.AutoTranslatePrefix` setting is `{lang}:`
-- `Translate.Text("Hello!) -> "Hello!_en"` if the `FakeDb.AutoTranslateSuffix` setting is `_{lang}`
+- `Translate.Text("Hi!) > "Hi!*"` if `FakeDb.AutoTranslate` is `true`
+- `Translate.Text("Hi!) > "en:Hi!"` if `FakeDb.AutoTranslatePrefix` is `{lang}:`
+- `Translate.Text("Hi!) > "Hi!_en"` if `FakeDb.AutoTranslateSuffix` is `_{lang}`
 
 There are a couple of ways to enable the auto translation:
 
 - Set the `FakeDb.AutoTranslate*` settings statically in the `App.config` file
 - Set the settings dynamically in tests when needed
 
-### Samples
+#### Samples
 
 ``` csharp
 [Fact]
