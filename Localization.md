@@ -27,8 +27,7 @@ There are a couple of ways to enable the auto translation:
 using (Sitecore.FakeDb.Db db = new Sitecore.FakeDb.Db())
 {
   db.Configuration.Settings.AutoTranslate = true;
-  string translatedPhrase
-    = Sitecore.Globalization.Translate.Text("Welcome!");
+  string translatedPhrase = Sitecore.Globalization.Translate.Text("Welcome!");
 
   // note the '*' symbol at the end of the translated phrase
   Xunit.Assert.Equal("Welcome!*", translatedPhrase);
