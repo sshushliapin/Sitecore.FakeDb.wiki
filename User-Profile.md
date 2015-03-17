@@ -4,7 +4,8 @@ Mocking the user profile:
 [Fact]
 public void HowToMockUserProfile()
 {
-  var user = Substitute.For<Sitecore.Security.Accounts.User>(@"extranet\John", true);
+  var user = 
+    Substitute.For<Sitecore.Security.Accounts.User>(@"extranet\John", true);
   user.Profile.Returns(Substitute.For<Sitecore.Security.UserProfile>());
 
   user.Profile.ClientLanguage.Returns("da");
