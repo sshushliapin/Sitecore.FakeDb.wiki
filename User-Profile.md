@@ -1,4 +1,4 @@
-Mocking the user profile:
+FakeDb substitutes the default `Sitecore.Security.UserProfile` class with the fake implementation (`Sitecore.FakeDb.Profile.FakeUserProfile`) which prevents calls to the database. The profile can be easily mocked:
 
 ```csharp
 [Fact]
