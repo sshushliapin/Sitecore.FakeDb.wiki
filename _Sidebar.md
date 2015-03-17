@@ -27,6 +27,7 @@
   - [[Role Provider|Mocking-the-Role-Provider]]
   - [[RolesInRoles Provider|Mocking-the-RolesInRoles-Provider]]
   - [[Membership Provider|Mocking-the-Membership-Provider]]
+  - [[User Profile]]
 - [[Settings]]
 - [[Sites]]
 - [[FakeDb NSubstitute|FakeDb-NSubstitute]]
