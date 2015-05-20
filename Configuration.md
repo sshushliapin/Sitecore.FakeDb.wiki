@@ -25,7 +25,8 @@ Sitecore.FakeDb automatically includes configuration files located in the `<test
   [Fact]
   public void ShouldReadMyAppEnabledSetting()
   {
-    var enabled = Sitecore.Configuration.Settings.GetBoolSetting("MyApp.Enabled", false);
+    var enabled =
+      Sitecore.Configuration.Settings.GetBoolSetting("MyApp.Enabled", false);
     Assert.True(enabled);
   }
   ```
