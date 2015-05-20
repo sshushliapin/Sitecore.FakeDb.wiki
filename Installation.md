@@ -1,10 +1,10 @@
-Sitecore FakeDb is available on NuGet.
+Sitecore FakeDb is available on [NuGet](https://www.nuget.org/packages/Sitecore.FakeDb/).
 To install the framework:
 
 1. Create a new `Class Library` project.
 2. Run the following command in the NuGet Package Manager Console:
 
-  ```
+  ```powershell
   Install-Package Sitecore.FakeDb
   ```
 3. Add references to the following assemblies:
@@ -33,7 +33,7 @@ There are several ways to configure the license:
 ### Updating
 To upgrade the framework run the following command in the NuGet Package Manager Console:
 
-```
+```powershell
 Update-Package Sitecore.FakeDb
 ```
 
