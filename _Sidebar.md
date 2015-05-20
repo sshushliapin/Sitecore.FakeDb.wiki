@@ -11,6 +11,7 @@
   - [[Branches]]
   - [[Standard Values|Creating-a-Template-with-Standard-Values]]
   - [[Link Fields|link-fields]]
+- [[Configuration]]
 - [[Content-Search]]
 - [[Blobs]]
 - [[IDTable|mocking-the-idtable]]
