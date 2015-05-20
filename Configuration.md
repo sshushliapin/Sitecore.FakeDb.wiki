@@ -6,7 +6,7 @@ Sitecore.FakeDb automatically includes configuration files located in the `<test
 
 ### Adding include files to a Project
 
-1. In a unit test project create new `App_Config\Include\MyUnitTests.config` file which contains the required configuration, for instance `MyApp.Enabled` setting:
+1. In a unit test project create new `App_Config\Include\MyUnitTests.config` file which contains the required configuration, for instance the `MyApp.Enabled` setting:
 
   ```xml
   <?xml version="1.0" encoding="utf-8" ?>
