@@ -4,9 +4,34 @@ Include files
 Sitecore.FakeDb automatically includes configuration files located in the `<test_project>\App_Config\Include` folder. You can read more about the include files in the following post:  
 [ALL ABOUT WEB.CONFIG INCLUDE FILES WITH THE SITECORE ASP.NET CMS | JOHN WEST | SITECORE BLOG](https://www.sitecore.net/learn/blogs/technical-blogs/john-west-sitecore-blog/posts/2011/05/all-about-web-config-include-files-with-the-sitecore-aspnet-cms.aspx).
 
+### Adding include files to a Project
 
-Configuring NCrunch
--------------------
+1. In a unit test project create new `App_Config\Include\MyUnitTests.config` file which contains the required configuration, for instance `MyApp.Enabled` setting:
+
+  ```xml
+  <?xml version="1.0" encoding="utf-8" ?>
+  <configuration xmlns:patch="http://www.sitecore.net/xmlconfig/">
+    <sitecore>
+      <settings>
+        <setting name="MyApp.Enabled" value="true" />
+      </settings>
+    </sitecore>
+  </configuration>
+  ```
+
+2. In a unit test read the setting using the regular `Sitecore.Configuration.Settings` class:
+
+  ```csharp
+  [Fact]
+  public void ShouldReadMyAppEnabledSetting()
+  {
+    var enabled = Sitecore.Configuration.Settings.GetBoolSetting("MyApp.Enabled", false);
+    Assert.True(enabled);
+  }
+  ```
+
+
+### Configuring NCrunch
 
 To run tests that require include files with [NCrunch](http://www.ncrunch.net/), in the `<test_project>.ncrunchproject` file set the following settings:
 
