@@ -15,6 +15,6 @@ To run tests that require include files with [NCrunch](http://www.ncrunch.net/),
 <AdditionalFilesToInclude>license.xml;App_Config\**.*</AdditionalFilesToInclude>
 ```
 
-Read more about the configuration on the NCrunch documentation website:
+Read more about the configuration on the NCrunch [documentation](http://www.ncrunch.net/documentation/overview) website:
 - [Additional Files To Include](http://www.ncrunch.net/documentation/reference_project-configuration_additional-files-to-include)
 - [Copy Referenced Assemblies To Workspace](http://www.ncrunch.net/documentation/reference_project-configuration_copy-referenced-assemblies-to-workspace)
