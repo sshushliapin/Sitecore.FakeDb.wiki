@@ -2,12 +2,6 @@
 
 > If you are running Sitecore 7.5 or higher, consider using `Sitecore.Abstractions.ITranslate` interface from the `Sitecore.Abstractions` assembly.
 
-
-> **Important:**
-
-> **to be released in 0.25.0...**  
-> Auto-translate is disabled by default
-
 FakeDb supports a simple localization mechanism. You can call the static `Sitecore.Globalization.Translate.Text()` method and receive a fake *localized* version of the original text.
 
 There are a couple of options how the text may look like:
