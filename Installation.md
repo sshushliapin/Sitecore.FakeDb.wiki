@@ -11,6 +11,7 @@ To install the framework:
 
   ```
   Lucene.Net.dll
+  Sitecore.Analytics.dll
   Sitecore.Kernel.dll
   Sitecore.Logging.dll
   Sitecore.Nexus.dll
