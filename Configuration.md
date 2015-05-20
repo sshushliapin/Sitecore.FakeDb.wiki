@@ -1,7 +1,7 @@
-Including configuration files
------------------------------
+Include files
+-------------
 
-Usually all the necessary test environment created and configured in a unit test but sometimes changes to the default FakeDb's `App.config` file required. For this purpose FakeDb supports automatic loading of the configuration files located in the `<test_project>\App_Config\Include` folder.
+Sitecore.FakeDb automatically includes configuration files located in the `<test_project>\App_Config\Include` folder. You can read more about the include files in the following post: [ALL ABOUT WEB.CONFIG INCLUDE FILES WITH THE SITECORE ASP.NET CMS](https://www.sitecore.net/learn/blogs/technical-blogs/john-west-sitecore-blog/posts/2011/05/all-about-web-config-include-files-with-the-sitecore-aspnet-cms.aspx).
 
 
 Configuring NCrunch
