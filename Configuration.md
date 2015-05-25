@@ -6,7 +6,7 @@ Sitecore.FakeDb automatically includes configuration files located in the `<test
 
 ### Adding include files to a Project
 
-1. In a unit test project create new `App_Config\Include\MyUnitTests.config` file which contains the required configuration, for instance the `MyApp.Enabled` setting:
+1. In a unit test project, create a new `App_Config\Include\MyUnitTests.config` file which contains the required configuration, for instance, the `MyApp.Enabled` setting:
 
   ```xml
   <?xml version="1.0" encoding="utf-8" ?>
@@ -19,7 +19,7 @@ Sitecore.FakeDb automatically includes configuration files located in the `<test
   </configuration>
   ```
 
-2. In a unit test read the setting using the regular `Sitecore.Configuration.Settings` class:
+2. In a unit test, read the setting using the regular `Sitecore.Configuration.Settings` class:
 
   ```csharp
   [Fact]
@@ -34,7 +34,7 @@ Sitecore.FakeDb automatically includes configuration files located in the `<test
 
 ### Configuring NCrunch
 
-To run tests that require include files with [NCrunch](http://www.ncrunch.net/), in the `<test_project>.ncrunchproject` file set the following settings:
+To run tests that require include files with [NCrunch](http://www.ncrunch.net/), in the `<test_project>.ncrunchproject` file, configure the following settings:
 
 ```xml
 <CopyReferencedAssembliesToWorkspace>true</CopyReferencedAssembliesToWorkspace>
