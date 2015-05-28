@@ -5,8 +5,8 @@ See more at [Unit testing with Sitecore.FakeDb and deserialized data](http://her
 In order to install the FakeDb.Serialization package run the following command 
 in the NuGet Package Manager Console:
 
-```
-Install-Package Sitecore.FakeDb.Serialization
+```powershell
+PM> Install-Package Sitecore.FakeDb.Serialization
 ```
 
 ### How to deserialize an item
