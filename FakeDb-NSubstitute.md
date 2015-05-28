@@ -10,6 +10,6 @@ This is the extension for the FakeDb framework that allows to create
 In order to install the FakeDb.NSubstitute package run the following command 
 in the NuGet Package Manager Console:
 
-```
-Install-Package Sitecore.FakeDb.NSubstitute
+```powershell
+PM> Install-Package Sitecore.FakeDb.NSubstitute
 ```
