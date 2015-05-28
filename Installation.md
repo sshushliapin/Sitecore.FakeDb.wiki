@@ -5,7 +5,7 @@ To install the framework:
 2. Run the following command in the NuGet Package Manager Console:
 
   ```powershell
-  Install-Package Sitecore.FakeDb
+  PM> Install-Package Sitecore.FakeDb
   ```
 3. Add references to the following assemblies:
 
@@ -34,7 +34,7 @@ There are several ways to configure the license:
 To upgrade the framework run the following command in the NuGet Package Manager Console:
 
 ```powershell
-Update-Package Sitecore.FakeDb
+PM> Update-Package Sitecore.FakeDb
 ```
 
 > **Important:**
