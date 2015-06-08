@@ -43,6 +43,10 @@ In order to run unit tests with [NCrunch](http://www.ncrunch.net/), in the `<tes
 <AdditionalFilesToInclude>license.xml;App_Config\**.*</AdditionalFilesToInclude>
 ```
 
+> **Important**  
+
+> You may need to restart NCrunch to apply the configuration changes
+
 Read more about the configuration on the NCrunch [documentation](http://www.ncrunch.net/documentation/overview) website:
 - [Additional Files To Include](http://www.ncrunch.net/documentation/reference_project-configuration_additional-files-to-include)
 - [Copy Referenced Assemblies To Workspace](http://www.ncrunch.net/documentation/reference_project-configuration_copy-referenced-assemblies-to-workspace)
