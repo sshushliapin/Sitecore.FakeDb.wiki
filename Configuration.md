@@ -34,7 +34,9 @@ Sitecore.FakeDb automatically includes configuration files located in the `<test
 
 ### Configuring NCrunch
 
-To run tests that require include files with [NCrunch](http://www.ncrunch.net/), in the `<test_project>.ncrunchproject` file, configure the following settings:
+Starting from version [0.26.0](https://github.com/sergeyshushlyapin/Sitecore.FakeDb/releases/tag/v0.26.0) FakeDb supports Sitecore [include](https://www.sitecore.net/learn/blogs/technical-blogs/john-west-sitecore-blog/posts/2011/05/all-about-web-config-include-files-with-the-sitecore-aspnet-cms.aspx) files. [NCrunch](http://www.ncrunch.net/) uses a concept called [Workspaces](https://www.ncrunch.net/documentation/concepts_workspaces) which means all the files required to run a test must be copied to a workspace.
+
+In order to run unit tests with [NCrunch](http://www.ncrunch.net/), in the `<test_project>.ncrunchproject` file, configure the following settings:
 
 ```xml
 <CopyReferencedAssembliesToWorkspace>true</CopyReferencedAssembliesToWorkspace>
