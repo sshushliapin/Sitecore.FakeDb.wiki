@@ -38,6 +38,9 @@ Starting from version [0.26.0](https://github.com/sergeyshushlyapin/Sitecore.Fak
 
 In order to run unit tests with [NCrunch](http://www.ncrunch.net/), in the `<test_project>.ncrunchproject` file, configure the following settings:
 
+![](/sergeyshushlyapin/Sitecore.FakeDb/wiki/images/additional-files-to-include.png)
+![](/sergeyshushlyapin/Sitecore.FakeDb/wiki/images/copy-referenced-assemblies-to-workspace.png)
+
 ```xml
 <CopyReferencedAssembliesToWorkspace>true</CopyReferencedAssembliesToWorkspace>
 <AdditionalFilesToInclude>license.xml;App_Config\**.*</AdditionalFilesToInclude>
