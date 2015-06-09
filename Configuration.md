@@ -34,14 +34,14 @@ Sitecore.FakeDb automatically includes configuration files located in the `<test
 
 ### Configuring NCrunch
 
-Starting from version [0.26.0](https://github.com/sergeyshushlyapin/Sitecore.FakeDb/releases/tag/v0.26.0) FakeDb supports Sitecore [include](https://www.sitecore.net/learn/blogs/technical-blogs/john-west-sitecore-blog/posts/2011/05/all-about-web-config-include-files-with-the-sitecore-aspnet-cms.aspx) files. [NCrunch](http://www.ncrunch.net/) uses a concept called [Workspaces](https://www.ncrunch.net/documentation/concepts_workspaces) which means all the files required to run a test must be copied to a workspace.
+Starting from version [0.26.0](https://github.com/sergeyshushlyapin/Sitecore.FakeDb/releases/tag/v0.26.0) FakeDb supports Sitecore [include](https://www.sitecore.net/learn/blogs/technical-blogs/john-west-sitecore-blog/posts/2011/05/all-about-web-config-include-files-with-the-sitecore-aspnet-cms.aspx) files. [NCrunch](http://www.ncrunch.net/) uses a concept called [Workspaces](https://www.ncrunch.net/documentation/concepts_workspaces), which means all the files required to run a test must be copied to a workspace.
 
 In order to run unit tests with [NCrunch](http://www.ncrunch.net/), in the `NCrunch Configuration` window, select the tests project and configure the following settings:
 
 ![](/sergeyshushlyapin/Sitecore.FakeDb/wiki/images/additional-files-to-include.png)
 ![](/sergeyshushlyapin/Sitecore.FakeDb/wiki/images/copy-referenced-assemblies-to-workspace.png)
 
-In the result the `<test_project>.ncrunchproject` file should have the following settings:
+As a result, the `<test_project>.ncrunchproject` file should have the following settings:
 
 ```xml
 <CopyReferencedAssembliesToWorkspace>true</CopyReferencedAssembliesToWorkspace>
@@ -70,7 +70,7 @@ Could not find a part of the path 'C:\Users\admin\AppData\Local\NCrunch\296\4\
 app_config\fieldtypes.config'.
 ```
 
-By default Sitecore FakeDb assumes that the location of the `App_Config` folder is the test project root. Taking into account that the default output paths for a `Class Library` project is `bin\Debug\` (`bin\Release`), the `FieldTypes` setting is set using the following relative path:
+By default, Sitecore FakeDb assumes that the location of the `App_Config` folder is the test project root. Taking into account that the default output paths for the `Class Library` project is `bin\Debug\` (`bin\Release`), the following relative path is used for the `FieldTypes` setting:
 
 ```xml
 <fieldTypes>
@@ -80,7 +80,7 @@ By default Sitecore FakeDb assumes that the location of the `App_Config` folder 
 
 Please ensure that the path is correct.
 
-The same is valid for the `LicensePath` setting:
+The same stands for the `LicensePath` setting:
 
 ```xml
 <setting name="LicenseFile" value="..\..\license.xml" />
