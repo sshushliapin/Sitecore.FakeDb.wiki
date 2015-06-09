@@ -55,3 +55,33 @@ In the result the `<test_project>.ncrunchproject` file should have the following
 Read more about the configuration on the NCrunch [documentation](http://www.ncrunch.net/documentation/overview) website:
 - [Additional Files To Include](http://www.ncrunch.net/documentation/reference_project-configuration_additional-files-to-include)
 - [Copy Referenced Assemblies To Workspace](http://www.ncrunch.net/documentation/reference_project-configuration_copy-referenced-assemblies-to-workspace)
+
+
+### Troubleshooting
+#### Cannot find the `App_Config\FieldTypes.config` file
+
+The error:
+```
+*** Failures ***
+
+Exception
+System.IO.DirectoryNotFoundException: System.IO.DirectoryNotFoundException :  
+Could not find a part of the path 'C:\Users\admin\AppData\Local\NCrunch\296\4\  
+app_config\fieldtypes.config'.
+```
+
+By default Sitecore FakeDb assumes that the location of the `App_Config` folder is the test project root. Taking into account that the default output paths for a `Class Library` project is `bin\Debug\` (`bin\Release`), the `FieldTypes` setting is set using the following relative path:
+
+```xml
+<fieldTypes>
+  <sc.include file="..\..\App_Config\FieldTypes.config" />
+</fieldTypes>
+```
+
+Please ensure that the path is correct.
+
+The same is valid for the `LicensePath` setting:
+
+```xml
+<setting name="LicenseFile" value="..\..\license.xml" />
+```
