@@ -28,3 +28,43 @@ public void DbWithSomeItemIds(Db db, ID id1, ID id2)
   db.GetItem(id2).Should().NotBeNull();
 }
 ```
+
+**[WORK IN PROGRESS]**  
+The following samples have not been released yet, but they are available in the `autofixture` branch.
+
+### Generate a Sitecore item and add it to the default database
+```csharp
+[Theory, AutoDbData]
+public void CreateContentItem([Content]Item item)
+{
+  // act
+  var result = Database.GetDatabase("master").GetItem(item.ID);
+
+  // assert
+  result.Should().NotBeNull();
+}
+```
+
+### Generate a db item and add it to the default database
+```csharp
+[Theory, AutoDbData]
+public void CreateContentDbItem([Content]DbItem item)
+{
+  // act
+  var result = Database.GetDatabase("master").GetItem(item.ID);
+
+  // assert
+  result.Should().NotBeNull();
+}
+```
+
+### AutoDbData attrbute
+``` csharp
+internal class AutoDbDataAttribute : AutoDataAttribute
+{
+  public AutoDbDataAttribute()
+    : base(new Fixture().Customize(new AutoDbCustomization()))
+  {
+  }
+}
+```
