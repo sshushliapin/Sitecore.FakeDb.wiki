@@ -31,6 +31,6 @@
   - [[User Profile]]
 - [[Settings]]
 - [[Sites]]
-- [[FakeDb AutoFixture|AutoFixture-Samples]
+- [[FakeDb AutoFixture|AutoFixture-Samples]]
 - [[FakeDb NSubstitute|FakeDb-NSubstitute]]
 - [[FakeDb Serialization|FakeDb-Serialization]]
