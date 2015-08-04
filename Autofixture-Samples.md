@@ -1,70 +1,110 @@
-Sitecore FakeDb can be used with AutoFixture.
+Sitecore FakeDb provides a list of AutoFixture [customizations](http://blog.ploeh.dk/2011/03/18/EncapsulatingAutoFixtureCustomizations/) allowing to instantiate Sitecore types.
 
-## Using a new Db instance in tests
+## Resolve 'master' database
+Always returns the `master` database instance.
 
-```csharp
-[Theory, AutoData]
-public void EmptyDbSample(Db db)
-{
-  // arrange
-  db.Add(new DbItem("home"));
-
-  // act & assert
-  db.GetItem("/sitecore/content/home").Should().NotBeNull();
-}
-```
-
-## Using random item identifiers
-```csharp
-[Theory, AutoData]
-public void DbWithSomeItemIds(Db db, ID id1, ID id2)
-{
-  // arrange
-  db.Add(new DbItem("item 1", id1));
-  db.Add(new DbItem("itrem 2", id2));
-
-  // act & assert
-  db.GetItem(id1).Should().NotBeNull();
-  db.GetItem(id2).Should().NotBeNull();
-}
-```
-
-**[WORK IN PROGRESS]**  
-The following samples have not been released yet, but they are available in the `autofixture` branch.
-
-### Generate a Sitecore item and add it to the default database
 ```csharp
 [Theory, AutoDbData]
-public void CreateContentItem([Content]Item item)
+public void ResolveMasterDatabaes(Database database)
 {
-  // act
-  var result = Database.GetDatabase("master").GetItem(item.ID);
-
-  // assert
-  result.Should().NotBeNull();
+  Xunit.Assert.NotNull(database);
+  Xunit.Assert.Equal("master", database.Name);
 }
 ```
 
-### Generate a db item and add it to the default database
+## Create an 'Item' instance
+Creates an instance of the `Sitecore.Data.Items.Item` type without fields.
+
 ```csharp
 [Theory, AutoDbData]
-public void CreateContentDbItem([Content]DbItem item)
+public void CreateItemInstance(Item item)
 {
-  // act
-  var result = Database.GetDatabase("master").GetItem(item.ID);
-
-  // assert
-  result.Should().NotBeNull();
+  Xunit.Assert.NotNull(item);
 }
 ```
 
-### AutoDbData attrbute
+## Create a 'DbItem' instance
+Creates a new `Db` context and a `DbItem` instance without fields. The instance can be added to the database.
+
+```csharp
+[Theory, AutoDbData]
+public void AddContentDbItem(Db db, DbItem item)
+{
+  db.Add(item);
+  Xunit.Assert.NotNull(db.GetItem(item.ID));
+}
+```
+
+## Create an empty item in the content tree
+Creates an item without fields and add it to the `master` database automatically.
+
+```csharp
+[Theory, AutoDbData]
+public void CreateContentItem([Content] Item item, Database database)
+{
+  var newItem = database.GetItem(item.ID);
+  Xunit.Assert.NotNull(newItem);
+}
+```
+
+## Create 'DbItem' in the content tree
+Creates an item without fields and add it to the `master` database automatically.
+
+```csharp
+[Theory, AutoDbData]
+public void CreateContentDbItem([Content] DbItem item, Database database)
+{
+  var newItem = database.GetItem(item.ID);
+  Xunit.Assert.NotNull(newItem);
+}
+```
+
+## Create an item based on a custom template
+In the `master` database, creates a `root` item and `MyCustomTemplate` that contains `Title` field. The template can be used to create new items.
+
+``` csharp
+[Theory, AutoDbData]
+public void CreateItemBasedOnCustomTemplate([Content] Item root, [Content] MyHomeTemplate template)
+{
+  // act
+  var home = root.Add("home", new TemplateID(template.ID));
+  using (new EditContext(home))
+  {
+    home["Title"] = "Welcome AutoFixture!";
+  }
+
+  // assert
+  home["Title"].Should().Be("Welcome AutoFixture!");
+}
+
+public class MyHomeTemplate : DbTemplate
+{
+  public MyHomeTemplate()
+  {
+    this.Add("Title");
+  }
+}
+```
+
+## AutoDbData attrbute
+
 ``` csharp
 internal class AutoDbDataAttribute : AutoDataAttribute
 {
   public AutoDbDataAttribute()
     : base(new Fixture().Customize(new AutoDbCustomization()))
   {
+  }
+}
+```
+
+## Content attribute
+```csharp
+public class ContentAttribute : CustomizeAttribute
+{
+  public override ICustomization GetCustomization(ParameterInfo parameter)
+  {
+    return new ContentItemCustomization();
   }
 }
 ```
