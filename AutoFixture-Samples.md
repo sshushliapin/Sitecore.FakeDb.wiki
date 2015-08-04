@@ -97,7 +97,7 @@ public class MyHomeTemplate : DbTemplate
      PM> Install-Package Sitecore.FakeDb.AutoFixture
    ```
 
-2. Install-Package xunit
+2. Install [xUnit.net](http://xunit.github.io/) 
 
    ```powershell
      PM> Install-Package xunit
