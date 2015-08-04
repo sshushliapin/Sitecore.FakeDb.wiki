@@ -60,7 +60,7 @@ public void CreateContentDbItem([Content] DbItem item, Database database)
 ```
 
 ## Create an item based on a custom template
-In the `master` database, creates a `root` item and `MyCustomTemplate` that contains `Title` field. The template can be used to create new items.
+In the `master` database, creates a `root` item and `MyCustomTemplate` that contains the `Title` field. The template can be used to create new items.
 
 ``` csharp
 [Theory, AutoDbData]
