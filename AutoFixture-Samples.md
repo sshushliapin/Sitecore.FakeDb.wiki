@@ -1,4 +1,4 @@
-Sitecore FakeDb provides a list of AutoFixture [customizations](http://blog.ploeh.dk/2011/03/18/EncapsulatingAutoFixtureCustomizations/) allowing to instantiate Sitecore types.
+Sitecore FakeDb provides a list of [AutoFixture](https://github.com/AutoFixture/AutoFixture) [customizations](http://blog.ploeh.dk/2011/03/18/EncapsulatingAutoFixtureCustomizations/) allowing to instantiate Sitecore types. The code samples below demonstrate how it can be used with [AutoFixture.Xunit](http://blog.ploeh.dk/2010/10/08/AutoDataTheorieswithAutoFixture/).
 
 ### Resolve 'master' database
 Always returns the `master` database instance.
