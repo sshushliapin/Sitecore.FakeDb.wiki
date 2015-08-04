@@ -100,7 +100,7 @@ public class MyHomeTemplate : DbTemplate
 2. Install [AutoFixture](https://github.com/AutoFixture/AutoFixture) with [xUnit.net](http://xunit.github.io/) data theories:
 
    ```powershell
-     PM> Install-Package AutoFixture.Xunit
+     PM> Install-Package AutoFixture.Xunit2
    ```
 
 3. Add the following two classes to your solution:
