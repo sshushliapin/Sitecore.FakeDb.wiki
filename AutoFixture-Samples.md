@@ -1,6 +1,6 @@
 Sitecore FakeDb provides a list of AutoFixture [customizations](http://blog.ploeh.dk/2011/03/18/EncapsulatingAutoFixtureCustomizations/) allowing to instantiate Sitecore types.
 
-## Resolve 'master' database
+### Resolve 'master' database
 Always returns the `master` database instance.
 
 ```csharp
@@ -12,7 +12,7 @@ public void ResolveMasterDatabaes(Database database)
 }
 ```
 
-## Create an 'Item' instance
+### Create an 'Item' instance
 Creates an instance of the `Sitecore.Data.Items.Item` type without fields.
 
 ```csharp
@@ -23,7 +23,7 @@ public void CreateItemInstance(Item item)
 }
 ```
 
-## Create a 'DbItem' instance
+### Create a 'DbItem' instance
 Creates a new `Db` context and a `DbItem` instance without fields. The instance can be added to the database.
 
 ```csharp
@@ -35,7 +35,7 @@ public void AddContentDbItem(Db db, DbItem item)
 }
 ```
 
-## Create an empty item in the content tree
+### Create an empty item in the content tree
 Creates an item without fields and add it to the `master` database automatically.
 
 ```csharp
@@ -47,7 +47,7 @@ public void CreateContentItem([Content] Item item, Database database)
 }
 ```
 
-## Create 'DbItem' in the content tree
+### Create 'DbItem' in the content tree
 Creates an item without fields and add it to the `master` database automatically.
 
 ```csharp
@@ -59,7 +59,7 @@ public void CreateContentDbItem([Content] DbItem item, Database database)
 }
 ```
 
-## Create an item based on a custom template
+### Create an item based on a custom template
 In the `master` database, creates a `root` item and `MyCustomTemplate` that contains the `Title` field. The template can be used to create new items.
 
 ``` csharp
@@ -88,25 +88,33 @@ public class MyHomeTemplate : DbTemplate
 }
 ```
 
-## AutoDbData attrbute
 
-``` csharp
-internal class AutoDbDataAttribute : AutoDataAttribute
-{
-  public AutoDbDataAttribute()
-    : base(new Fixture().Customize(new AutoDbCustomization()))
-  {
-  }
-}
-```
+## Getting started
 
-## Content attribute
-```csharp
-internal class ContentAttribute : CustomizeAttribute
-{
-  public override ICustomization GetCustomization(ParameterInfo parameter)
-  {
-    return new ContentItemCustomization();
-  }
-}
-```
+1. Install [AutoFixture](https://github.com/AutoFixture/AutoFixture):
+
+   ```powershell
+     PM> Install-Package AutoFixture.Xunit
+   ```
+
+2. Add the following two classes to your solution:
+
+    ``` csharp
+    internal class AutoDbDataAttribute : AutoDataAttribute
+    {
+      public AutoDbDataAttribute()
+        : base(new Fixture().Customize(new AutoDbCustomization()))
+      {
+      }
+    }
+    ```
+
+    ```csharp
+    internal class ContentAttribute : CustomizeAttribute
+    {
+      public override ICustomization GetCustomization(ParameterInfo parameter)
+      {
+        return new ContentItemCustomization();
+      }
+    }
+    ```
