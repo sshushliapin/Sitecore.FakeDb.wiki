@@ -64,7 +64,9 @@ In the `master` database, creates a `root` item and `MyCustomTemplate` that cont
 
 ``` csharp
 [Theory, AutoDbData]
-public void CreateItemOfCustomTemplate([Content] Item root, [Content] MyHomeTemplate template)
+public void CreateItemBasedOnCustomTemplate(
+  [Content] Item root,
+  [Content] MyHomeTemplate template)
 {
   // act
   var home = root.Add("home", new TemplateID(template.ID));
