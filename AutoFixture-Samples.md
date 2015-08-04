@@ -91,13 +91,19 @@ public class MyHomeTemplate : DbTemplate
 
 ## Getting started
 
-1. Install [AutoFixture](https://github.com/AutoFixture/AutoFixture) with [xUnit.net](http://xunit.github.io/) data theories:
+1. Install [Sitecore.FakeDb.AutoFixture](https://www.nuget.org/packages/Sitecore.FakeDb.AutoFixture) extension:
+
+   ```powershell
+     PM> Install-Package Sitecore.FakeDb.AutoFixture
+   ```
+
+2. Install [AutoFixture](https://github.com/AutoFixture/AutoFixture) with [xUnit.net](http://xunit.github.io/) data theories:
 
    ```powershell
      PM> Install-Package AutoFixture.Xunit
    ```
 
-2. Add the following two classes to your solution:
+3. Add the following two classes to your solution:
 
     ``` csharp
     internal class AutoDbDataAttribute : AutoDataAttribute
