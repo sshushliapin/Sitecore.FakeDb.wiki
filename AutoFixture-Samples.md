@@ -76,7 +76,7 @@ public void CreateItemBasedOnCustomTemplate(
   }
 
   // assert
-  home["Title"].Should().Be("Welcome AutoFixture!");
+  Xunit.Assert.Equal("Welcome AutoFixture!", home["Title"]);
 }
 
 public class MyHomeTemplate : DbTemplate
@@ -97,13 +97,19 @@ public class MyHomeTemplate : DbTemplate
      PM> Install-Package Sitecore.FakeDb.AutoFixture
    ```
 
-2. Install [AutoFixture](https://github.com/AutoFixture/AutoFixture) with [xUnit.net](http://xunit.github.io/) data theories:
+2. Install-Package xunit
+
+   ```powershell
+     PM> Install-Package xunit
+   ```
+
+3. Install [AutoFixture](https://github.com/AutoFixture/AutoFixture) with [xUnit.net](http://xunit.github.io/) data theories:
 
    ```powershell
      PM> Install-Package AutoFixture.Xunit2
    ```
 
-3. Add the following two classes to your solution:
+4. Add the following two classes to your solution:
 
     ``` csharp
     internal class AutoDbDataAttribute : AutoDataAttribute
