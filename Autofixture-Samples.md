@@ -102,7 +102,7 @@ internal class AutoDbDataAttribute : AutoDataAttribute
 
 ## Content attribute
 ```csharp
-public class ContentAttribute : CustomizeAttribute
+internal class ContentAttribute : CustomizeAttribute
 {
   public override ICustomization GetCustomization(ParameterInfo parameter)
   {
