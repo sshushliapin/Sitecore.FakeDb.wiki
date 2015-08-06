@@ -1,6 +1,45 @@
-Sitecore FakeDb provides a list of [AutoFixture](https://github.com/AutoFixture/AutoFixture) [customizations](http://blog.ploeh.dk/2011/03/18/EncapsulatingAutoFixtureCustomizations/) allowing to instantiate Sitecore types. The code samples below demonstrate how it can be used with [AutoFixture.Xunit](http://blog.ploeh.dk/2010/10/08/AutoDataTheorieswithAutoFixture/).
+Sitecore FakeDb provides a list of [AutoFixture](https://github.com/AutoFixture/AutoFixture) [customizations](http://blog.ploeh.dk/2011/03/18/EncapsulatingAutoFixtureCustomizations/) allowing to instantiate Sitecore types. 
 
-### Resolve 'master' database
+
+### AutoDbCustomization
+A customization that enables creation of Sitecore types such as `Database` or `Item`:
+
+```csharp
+[Fact]
+public void CreateItemInstance()
+{
+  var fixture = new Fixture()
+      .Customize(new AutoDbCustomization());
+
+  var item = fixture.Create<Item>();
+
+  Xunit.Assert.NotNull(item);
+}
+```
+
+### ContentItemCustomization
+A customization that adds items to the current `Database`. By default it is `master`.
+
+```csharp
+[Fact]
+public void CreateContentItem()
+{
+  var fixture = new Fixture()
+      .Customize(new AutoDbCustomization())
+      .Customize(new ContentItemCustomization());
+
+  var item = fixture.Create<Item>();
+  var database = fixture.Create<Database>();
+
+  var newItem = database.GetItem(item.ID);
+  Xunit.Assert.NotNull(newItem);
+}
+```
+
+### Integration with unit testing frameworks
+Sitecore FakeDb AutoFixtre extension does not reference any specific unit testing or mocking framework and can be used with any framework [supported by AutoFixture](https://github.com/AutoFixture/AutoFixture#downloads). The code samples below demonstrate how it can be integrated with [AutoFixture.Xunit](http://blog.ploeh.dk/2010/10/08/AutoDataTheorieswithAutoFixture/).
+
+#### Resolve 'master' database
 Always returns the `master` database instance.
 
 ```csharp
@@ -12,7 +51,7 @@ public void ResolveMasterDatabaes(Database database)
 }
 ```
 
-### Create an 'Item' instance
+#### Create an 'Item' instance
 Creates an instance of the `Sitecore.Data.Items.Item` type without fields.
 
 ```csharp
@@ -23,7 +62,7 @@ public void CreateItemInstance(Item item)
 }
 ```
 
-### Create a 'DbItem' instance
+#### Create a 'DbItem' instance
 Creates a new `Db` context and a `DbItem` instance without fields. The instance can be added to the database.
 
 ```csharp
@@ -35,7 +74,7 @@ public void AddContentDbItem(Db db, DbItem item)
 }
 ```
 
-### Create an empty item in the content tree
+#### Create an empty item in the content tree
 Creates an item without fields and add it to the `master` database automatically.
 
 ```csharp
@@ -47,7 +86,7 @@ public void CreateContentItem([Content] Item item, Database database)
 }
 ```
 
-### Create 'DbItem' in the content tree
+#### Create 'DbItem' in the content tree
 Creates an item without fields and add it to the `master` database automatically.
 
 ```csharp
@@ -59,7 +98,7 @@ public void CreateContentDbItem([Content] DbItem item, Database database)
 }
 ```
 
-### Create an item based on a custom template
+#### Create an item based on a custom template
 In the `master` database, creates a `root` item and `MyCustomTemplate` that contains the `Title` field. The template can be used to create new items.
 
 ``` csharp
@@ -90,43 +129,44 @@ public class MyHomeTemplate : DbTemplate
 
 
 ## Getting started
+### Clean AutoFixture installation
+Just install the [Sitecore.FakeDb.AutoFixture](https://www.nuget.org/packages/Sitecore.FakeDb.AutoFixture) NuGet package (it'll install the 'AutoFixture' package as well):
 
-1. Install [Sitecore.FakeDb.AutoFixture](https://www.nuget.org/packages/Sitecore.FakeDb.AutoFixture) extension:
+```powershell
+   PM> Install-Package Sitecore.FakeDb.AutoFixture
+```
 
-   ```powershell
-     PM> Install-Package Sitecore.FakeDb.AutoFixture
-   ```
+### Combination with xUnit.net (NUnit is similar)
 
-2. Install [xUnit.net](http://xunit.github.io/) 
+Install the following NuGet packages:
+```powershell
+   PM> Install-Package Sitecore.FakeDb.AutoFixture
+   PM> Install-Package xunit
+   PM> Install-Package AutoFixture.Xunit2
+```
 
-   ```powershell
-     PM> Install-Package xunit
-   ```
+> **Important:**
 
-3. Install [AutoFixture](https://github.com/AutoFixture/AutoFixture) with [xUnit.net](http://xunit.github.io/) data theories:
+> You should use **xUnit 2.x** version since the version 1.x does not dispose test parameters properly which may lead to unstable behavior.
 
-   ```powershell
-     PM> Install-Package AutoFixture.Xunit2
-   ```
+Add the following two classes to your solution:
 
-4. Add the following two classes to your solution:
+``` csharp
+internal class AutoDbDataAttribute : AutoDataAttribute
+{
+  public AutoDbDataAttribute()
+    : base(new Fixture().Customize(new AutoDbCustomization()))
+  {
+  }
+}
+```
 
-    ``` csharp
-    internal class AutoDbDataAttribute : AutoDataAttribute
-    {
-      public AutoDbDataAttribute()
-        : base(new Fixture().Customize(new AutoDbCustomization()))
-      {
-      }
-    }
-    ```
-
-    ```csharp
-    internal class ContentAttribute : CustomizeAttribute
-    {
-      public override ICustomization GetCustomization(ParameterInfo parameter)
-      {
-        return new ContentItemCustomization();
-      }
-    }
-    ```
+```csharp
+internal class ContentAttribute : CustomizeAttribute
+{
+  public override ICustomization GetCustomization(ParameterInfo parameter)
+  {
+    return new ContentItemCustomization();
+  }
+}
+```
