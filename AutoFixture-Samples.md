@@ -18,7 +18,7 @@ public void CreateItemInstance()
 ```
 
 ### ContentItemCustomization
-A customization that adds items to the current `Database`. By default it is `master`.
+A customization that adds items to the current database. The default database is "master".
 
 ```csharp
 [Fact]
