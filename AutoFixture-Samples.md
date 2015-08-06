@@ -133,16 +133,16 @@ public class MyHomeTemplate : DbTemplate
 Just install the [Sitecore.FakeDb.AutoFixture](https://www.nuget.org/packages/Sitecore.FakeDb.AutoFixture) NuGet package (it'll install the 'AutoFixture' package as well):
 
 ```powershell
-   PM> Install-Package Sitecore.FakeDb.AutoFixture
+PM> Install-Package Sitecore.FakeDb.AutoFixture
 ```
 
 ### Combination with xUnit.net (NUnit is similar)
 
 Install the following NuGet packages:
 ```powershell
-   PM> Install-Package Sitecore.FakeDb.AutoFixture
-   PM> Install-Package xunit
-   PM> Install-Package AutoFixture.Xunit2
+PM> Install-Package Sitecore.FakeDb.AutoFixture
+PM> Install-Package xunit
+PM> Install-Package AutoFixture.Xunit2
 ```
 
 > **Important:**
