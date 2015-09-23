@@ -180,3 +180,6 @@ internal class InlineAutoDbDataAttribute : InlineAutoDataAttribute
   }
 }
 ```
+
+## Gists
+- [Switching the LinkProvider with Sitecore.FakeDb, AutoFixture, xUnit and NSubstitute](https://gist.github.com/sergeyshushlyapin/6efcfa133ecb19d7c03e)
