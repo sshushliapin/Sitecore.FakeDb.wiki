@@ -1,3 +1,5 @@
+## Switching the LinkDatabase
+
 ``` csharp
 [Fact]
 public void HowToWorkWithLinkDatabase()
@@ -51,3 +53,39 @@ public void HowToWorkWithLinkDatabase()
   }
 }
 ```
+
+## Mocking the LinkProvider
+
+```csharp
+[Fact]
+public void HowToSwitchLinkProvider()
+{
+  // arrange
+  using (Sitecore.FakeDb.Db db = new Sitecore.FakeDb.Db
+    {
+      new Sitecore.FakeDb.DbItem("home")
+    })
+  {
+    Sitecore.Data.Items.Item home = db.GetItem("/sitecore/content/home");
+
+    Sitecore.Links.LinkProvider provider = Substitute.For<Sitecore.Links.LinkProvider>();
+    provider.GetItemUrl(home, Arg.Is<Sitecore.Links.UrlOptions>(x => x.AlwaysIncludeServerUrl))
+      .Returns("http://myawesomeurl.com");
+
+    using (new Sitecore.FakeDb.Links.LinkProviderSwitcher(provider))
+    {
+      // act
+      var result = Sitecore.Links.LinkManager.GetItemUrl(home,
+        new Sitecore.Links.UrlOptions { AlwaysIncludeServerUrl = true });
+
+      // assert
+      Xunit.Assert.Equal("http://myawesomeurl.com", result);
+    }
+  }
+}
+```
+
+> **Important:**
+
+> For Sitecore 7.2 you should change the default link provider to *"switcher"*:  
+> `<linkManager defaultProvider="switcher">`
