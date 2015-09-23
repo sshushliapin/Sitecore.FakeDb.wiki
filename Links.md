@@ -68,8 +68,10 @@ public void HowToSwitchLinkProvider()
   {
     Sitecore.Data.Items.Item home = db.GetItem("/sitecore/content/home");
 
-    Sitecore.Links.LinkProvider provider = Substitute.For<Sitecore.Links.LinkProvider>();
-    provider.GetItemUrl(home, Arg.Is<Sitecore.Links.UrlOptions>(x => x.AlwaysIncludeServerUrl))
+    Sitecore.Links.LinkProvider provider = 
+      Substitute.For<Sitecore.Links.LinkProvider>();
+    provider
+      .GetItemUrl(home, Arg.Is<Sitecore.Links.UrlOptions>(x => x.AlwaysIncludeServerUrl))
       .Returns("http://myawesomeurl.com");
 
     using (new Sitecore.FakeDb.Links.LinkProviderSwitcher(provider))
