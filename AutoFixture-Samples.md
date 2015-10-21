@@ -149,7 +149,7 @@ PM> Install-Package AutoFixture.Xunit2
 
 > You should use **xUnit 2.x** version since the version 1.x does not dispose test parameters properly which may lead to unstable behavior.
 
-Add the following three classes to your solution:
+Add the following classes to your solution:
 
 ``` csharp
 internal class AutoDbDataAttribute : AutoDataAttribute
@@ -157,16 +157,6 @@ internal class AutoDbDataAttribute : AutoDataAttribute
   public AutoDbDataAttribute()
     : base(new Fixture().Customize(new AutoDbCustomization()))
   {
-  }
-}
-```
-
-```csharp
-internal class ContentAttribute : CustomizeAttribute
-{
-  public override ICustomization GetCustomization(ParameterInfo parameter)
-  {
-    return new AutoContentCustomization();
   }
 }
 ```
