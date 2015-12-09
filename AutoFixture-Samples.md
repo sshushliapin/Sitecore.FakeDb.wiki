@@ -173,3 +173,5 @@ internal class InlineAutoDbDataAttribute : InlineAutoDataAttribute
 
 ## Gists
 - [Switching the LinkProvider with Sitecore.FakeDb, AutoFixture, xUnit and NSubstitute](https://gist.github.com/sergeyshushlyapin/6efcfa133ecb19d7c03e)
+- [Switching the BucketProvider with Sitecore.FakeDb, AutoFixture, xUnit and NSubstitute](https://gist.github.com/sergeyshushlyapin/fa0731ce4d1a7bbb894a)
+- [Unit testing the Content Search API with Sitecore.FakeDb, AutoFixture, xUnit and NSubstitute](https://gist.github.com/sergeyshushlyapin/1638ee262ccc6cb678d2)
