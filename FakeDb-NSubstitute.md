@@ -3,12 +3,12 @@ This is the extension for the FakeDb framework that allows to create
 
 ```xml
 <sitecore>
-  <myEntity factory="nsubstitute" rel="MyProduct.IRepository, MyProduct" />
+  <myEntity factory="nsubstitute" ref="MyProduct.IRepository, MyProduct" />
 </sitecore>
 ```
 
 > **Note**:  
-> Please note that the `rel` attribute is used instead of `type`. 
+> Please note that the `ref` attribute is used instead of `type`. 
 
 In order to install the FakeDb.NSubstitute package run the following command 
 in the NuGet Package Manager Console:
