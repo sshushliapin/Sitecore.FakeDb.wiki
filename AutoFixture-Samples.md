@@ -26,7 +26,7 @@ public void CreateContentItem()
 {
   var fixture = new Fixture()
       .Customize(new AutoDbCustomization())
-      .Customize(new ContentItemCustomization());
+      .Customize(new AutoContentItemCustomization());
 
   var item = fixture.Create<Item>();
   var database = fixture.Create<Database>();
