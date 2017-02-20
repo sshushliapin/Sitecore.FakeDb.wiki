@@ -31,6 +31,17 @@ There are several ways to configure the license:
   It allows to avoid modifying the `LicenseFile` setting in the `App.config` file and allows to run tests in [NCrunch](http://www.ncrunch.net/) without configuring the `Additional files to include` setting.
 
 
+### Configuring the Database type for Sitecore 8.2 and later
+
+Starting from Sitecore 8.2, the Database type is changed from `Sitecore.Data.Database` to `Sitecore.Data.DefaultDatabase` (see the [Configuration file changes](https://dev.sitecore.net/Downloads/Sitecore_Experience_Platform/82/Sitecore_Experience_Platform_82_Initial_Release.aspx) section for details). In the test project `App.config` file, ensure the proper type is selected:
+
+```
+<!-- DATABASE TYPE
+     For Sitecore versions prior to 8.2 should be 'Sitecore.Data.Database, Sitecore.Kernel'.
+     For Sitecore 8.2 and later should be 'Sitecore.Data.DefaultDatabase, Sitecore.Kernel'. -->
+<sc.variable name="databaseType" value="Sitecore.Data.DefaultDatabase, Sitecore.Kernel" />
+```
+
 ### Configuring NCrunch
 
 https://github.com/sergeyshushlyapin/Sitecore.FakeDb/wiki/Configuration#configuring-ncrunch
