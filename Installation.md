@@ -30,6 +30,7 @@ There are several ways to configure the license:
 - **Add the `license.xml` as an existing file to the root of your tests project**  
   It allows to avoid modifying the `LicenseFile` setting in the `App.config` file and allows to run tests in [NCrunch](http://www.ncrunch.net/) without configuring the `Additional files to include` setting.
 
+*Note*: If using NUnit 3.x, when copying the license file to your test project root, you will need to update the `LicenseFile` setting to `/license.xml` in the `App.config`.
 
 ### Configuring the Database type for Sitecore 8.2 and later
 
