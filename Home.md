@@ -38,4 +38,11 @@ The term *unit test* is often misunderstood in Sitecore world. There are numerou
 FakeDb substitutes Sitecore providers with fake "in-memory" providers to avoid calls to database or configuration. The providers do not replicate real Sitecore behavior, but are used mainly as stubs with minimal logic. They can be replaced with mocks in unit tests using the provider switchers.
 
 ### Getting started
+
+#### For contributors
+1. Clone the repo
+2. Put `license.xml` into `lib` folder
+3. Run `build.bat`. It'll download Sitecore assemblies from [Sitecore public NuGet server](https://doc.sitecore.net/sitecore_experience_platform/developing/developing_with_sitecore/sitecore_public_nuget_packages_faq).
+
+#### For framework users
 Proceed to the [[Installation]] page.
