@@ -40,9 +40,15 @@ FakeDb substitutes Sitecore providers with fake "in-memory" providers to avoid c
 ### Getting started
 
 #### For contributors
-1. Clone the repo
-2. Put `license.xml` into `lib` folder
-3. Run `build.bat`. It'll download Sitecore assemblies from [Sitecore public NuGet server](https://doc.sitecore.net/sitecore_experience_platform/developing/developing_with_sitecore/sitecore_public_nuget_packages_faq).
+In order to get started you'll need to perform the following steps:
+1. Fork and clone the [repository](https://github.com/sergeyshushlyapin/Sitecore.FakeDb)
+2. Put the `license.xml` file into the `lib` folder
+3. Run `build.bat` and wait until the build process downloads all the required NuGet dependencies including [Sitecore libraries](https://doc.sitecore.net/sitecore_experience_platform/developing/developing_with_sitecore/sitecore_public_nuget_packages_faq).
+
+Please note that Sitecore FakeDb supports [wide range of Sitecore versions](https://github.com/sergeyshushlyapin/Sitecore.FakeDb/blob/master/version.props#L7-L8). The build process compiles FakeDb and run unit tests against _each_ of the supported versions. This may take a while. 
+
+When the build is done, the `lib` folder contains Sitecore 8.1 rev. 160519 assemblies (Update-3). You're ready to go!
+
 
 #### For framework users
 Proceed to the [[Installation]] page.
