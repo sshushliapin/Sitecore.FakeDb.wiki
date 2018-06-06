@@ -21,5 +21,5 @@ public void HowToCreateSimpleItem()
 > **Important:**
 
 > You should always dispose the 'db' instance properly.
-> By default Sitecore databases are singletones, so ignoring proper test data 
+> By default Sitecore databases are singletons, so ignoring proper test data 
 > cleaning may lead to unstable behavior in tests.
